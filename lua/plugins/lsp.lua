@@ -94,8 +94,8 @@ return {
 							telemetry = { enable = false },
 							library = {
 								"${3rd}/love2d/library",
-								"~/.bin/sources/lsp/lua/cc-tweaked/",
-								vim.api.nvim_get_runtime_file("", true),
+								vim.fn.expand("~/.bin/sources/lsp/lua/cc-tweaked/"),
+								vim.fn.expand("~/.bin/defold/defold_api/"),
 							},
 						},
 						telemetry = {
