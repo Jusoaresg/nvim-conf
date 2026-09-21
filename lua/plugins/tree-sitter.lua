@@ -26,7 +26,7 @@ return {
 			additional_vim_regex_highlighting = { "ruby" },
 		},
 		indent = { enable = true, disable = { "ruby" } },
-		nsure_installed = {
+		ensure_installed = {
 			"bash",
 			"c",
 			"html",
