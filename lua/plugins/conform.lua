@@ -10,25 +10,31 @@ return {
 				html = true,
 				templ = true,
 			}
+			local lsp_format_opt
+			if disable_filetypes[vim.bo[bufnr].filetype] then
+				lsp_format_opt = "never"
+			else
+				lsp_format_opt = "fallback"
+			end
 			return {
 				timeout_ms = 500,
-				lsp_fallback = not disable_filetypes[vim.bo[bufnr].filetype],
+				lsp_format = lsp_format_opt,
 			}
 		end,
 		formatters_by_ft = {
 			lua = { "stylua" },
-			javascript = { "prettierd", "prettier" },
+			javascript = { "prettierd", "prettier", stop_after_first = true },
 			nix = { "nixfmt" },
 		},
-		keys = {
-			{
-				"<leader>bf",
-				function()
-					require("conform").format({ async = true, lsp_fallback = true })
-				end,
-				mode = "",
-				desc = "[B]uffer [F]ormat",
-			},
+	},
+	keys = {
+		{
+			"<leader>bf",
+			function()
+				require("conform").format({ async = true, lsp_format = "fallback" })
+			end,
+			mode = "",
+			desc = "[B]uffer [F]ormat",
 		},
 	},
 }
