@@ -5,6 +5,9 @@ vim.keymap.set("n", "<C-b>", "") -- Remap to nothing the ctrl-b
 
 vim.keymap.set("i", "<M-BS>", "<C-w>")
 
+--NOTE: Remove marker key obs
+vim.keymap.set("n", "<C-S-M>", "")
+
 -- NOTE: Map to move lines up and down
 --vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
 --vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")

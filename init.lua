@@ -3,7 +3,6 @@ require("keymaps")
 
 require("custom.comments")
 require("custom.health")
-require("custom.ui2")
 require("custom.make")
 
 -- Bootstrap lazy.nvim
@@ -30,7 +29,10 @@ require("lazy").setup({
 		{ import = "themes" },
 	},
 	-- automatically check for plugin updates
-	checker = { enabled = true },
+	checker = {
+		enabled = true,
+		notify = false,
+	},
 })
 
 -- Nvim packages
