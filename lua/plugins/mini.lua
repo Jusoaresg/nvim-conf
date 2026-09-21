@@ -52,6 +52,7 @@ return {
 				{ mode = "n", keys = "<leader>b", desc = "+Buffer" },
 				{ mode = "n", keys = "<leader>B", desc = "+Debug" },
 				{ mode = "n", keys = "<leader>a", desc = "+Archives" },
+				{ mode = "n", keys = "<leader>m", desc = "+Grapple / Marks" },
 
 				miniclue.gen_clues.square_brackets(),
 				miniclue.gen_clues.g(),
@@ -64,15 +65,21 @@ return {
 		"nvim-mini/mini.cmdline",
 	},
 	{
-		"nvim-mini/mini.notify",
+		"nvim-mini/mini.ai",
 		opts = {
-
-			lsp_progress = {
-				enable = true,
-			},
+			n_lines = 500,
 		},
-		config = function(_, opts)
-			require("mini.notify").setup(opts)
-		end,
 	},
+	-- {
+	-- 	"nvim-mini/mini.notify",
+	-- 	opts = {
+	--
+	-- 		lsp_progress = {
+	-- 			enable = true,
+	-- 		},
+	-- 	},
+	-- 	config = function(_, opts)
+	-- 		require("mini.notify").setup(opts)
+	-- 	end,
+	-- },
 }
