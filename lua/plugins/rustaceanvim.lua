@@ -1,23 +1,10 @@
 return {
 	"mrcjkb/rustaceanvim",
 	version = "^9",
-	ft = { "rust" },
 	lazy = false,
-	config = function()
-		local mason_registry = require("mason-registry")
-
-		-- Configura o adapter do codelldb instalado pelo Mason
-		local codelldb = mason_registry.get_package("codelldb")
-		local extension_path = codelldb:get_install_path() .. "/extension/"
-		local codelldb_path = extension_path .. "adapter/codelldb"
-		local liblldb_path = extension_path .. "lldb/lib/liblldb.so"
-
-		local cfg = require("rustaceanvim.config")
-
+	init = function()
+		-- Let rustaceanvim discover the debugger through PATH or Mason on each OS.
 		vim.g.rustaceanvim = {
-			dap = {
-				adapter = cfg.get_codelldb_adapter(codelldb_path, liblldb_path),
-			},
 			server = {
 				on_attach = function(_, bufnr)
 					-- Keymaps úteis exclusivos do Rustaceanvim
