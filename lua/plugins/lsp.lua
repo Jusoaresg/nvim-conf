@@ -16,6 +16,17 @@ return {
 		"j-hui/fidget.nvim",
 	},
 	config = function()
+		local lua_libraries = { "${3rd}/love2d/library" }
+		for _, path in ipairs({
+			"~/.bin/sources/lsp/lua/cc-tweaked/",
+			"~/.bin/defold/defold_api/",
+		}) do
+			local expanded_path = vim.fn.expand(path)
+			if vim.fn.isdirectory(expanded_path) == 1 then
+				table.insert(lua_libraries, expanded_path)
+			end
+		end
+
 		local servers = {
 			pyright = {},
 			gopls = {},
@@ -94,11 +105,7 @@ return {
 						workspace = {
 							checkThirdParty = false,
 							telemetry = { enable = false },
-							library = {
-								"${3rd}/love2d/library",
-								vim.fn.expand("~/.bin/sources/lsp/lua/cc-tweaked/"),
-								vim.fn.expand("~/.bin/defold/defold_api/"),
-							},
+							library = lua_libraries,
 						},
 						telemetry = {
 							enable = false,
