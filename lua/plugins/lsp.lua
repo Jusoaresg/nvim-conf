@@ -69,7 +69,6 @@ return {
 			dockerls = {},
 
 			clangd = {},
-			rust_analyzer = {},
 
 			lua_ls = {
 				settings = {
