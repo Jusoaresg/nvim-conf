@@ -59,6 +59,8 @@ return {
 						vim.notify("Tree-sitter: could not install " .. lang .. "; see :messages", vim.log.levels.WARN)
 						return
 					end
+					-- Refresh runtime lookup after creating the parser directory on first install.
+					vim.opt.runtimepath:prepend(vim.fs.joinpath(vim.fn.stdpath("data"), "site"))
 					for _, buf in ipairs(vim.api.nvim_list_bufs()) do
 						start(buf, lang)
 					end
