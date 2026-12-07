@@ -2,10 +2,10 @@ return {
 	"ibhagwan/fzf-lua",
 	config = function()
 		local files_cmd = "rg --files -L --hidden "
-			.. "--glob '!.git/*' "
-			.. "--glob '!.vs/*' "
-			.. "--glob '!**/obj/*' "
-			.. "--glob '!**/*.dll'"
+			.. '--glob "!.git/*" '
+			.. '--glob "!.vs/*" '
+			.. '--glob "!**/obj/*" '
+			.. '--glob "!**/*.dll"'
 
 		local project_root = vim.loop.cwd()
 
@@ -13,7 +13,7 @@ return {
 		local slnx_exists = vim.fn.glob(project_root .. "/*.slnx") ~= ""
 
 		if csproj_exists or slnx_exists then
-			files_cmd = files_cmd .. " --glob '!**/bin/*'"
+			files_cmd = files_cmd .. ' --glob "!**/bin/*"'
 		end
 
 		require("fzf-lua").setup({
