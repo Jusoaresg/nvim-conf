@@ -5,6 +5,9 @@ vim.keymap.set("n", "<C-b>", "") -- Remap to nothing the ctrl-b
 
 vim.keymap.set("i", "<M-BS>", "<C-w>")
 
+--NOTE: Remove marker key obs
+vim.keymap.set("n", "<C-S-M>", "")
+
 -- NOTE: Map to move lines up and down
 --vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
 --vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
@@ -20,10 +23,8 @@ vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagn
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
 
 -- INFO: My keymaps
-vim.keymap.set("n", "<leader>pv", vim.cmd.Ex, { desc = "Exit to file tree" })
 -- Killing actual buffer
 vim.keymap.set("n", "<leader>bk", "<cmd>bd<CR>", { desc = "Kill current buffer" })
-
 vim.keymap.set("n", "<leader>ax", "<cmd>!chmod +x %<CR>", { silent = true, desc = "Executable" })
 
 -- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier

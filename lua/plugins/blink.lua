@@ -1,9 +1,13 @@
 return {
 	{
 		"saghen/blink.cmp",
-		dependencies = { "L3MON4D3/LuaSnip", version = "v2.*" },
-
-		version = "v0.*",
+		dependencies = {
+			"L3MON4D3/LuaSnip",
+			"saghen/blink.lib",
+		},
+		build = function()
+			require("blink.cmp").build():wait(60000)
+		end,
 
 		---@module 'blink.cmp'
 		---@type blink.cmp.Config
@@ -167,6 +171,13 @@ return {
 
 			opts.sources = {
 				default = { "lsp", "snippets", "path", "buffer" },
+				-- providers = {
+				-- 	unreal = {
+				-- 		module = "blink-cmp-unreal",
+				-- 		name = "unreal",
+				-- 		score_offset = 15,
+				-- 	},
+				-- },
 			}
 
 			opts.signature = {
