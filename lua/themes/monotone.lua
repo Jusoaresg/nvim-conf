@@ -9,10 +9,37 @@ local function transparency()
 end
 
 return {
-	-- "Lokaltog/vim-monotone",
-	"savq/melange-nvim",
-	config = function()
-		vim.cmd("colorscheme melange")
-		transparency()
-	end,
+	{
+		"shatur/neovim-ayu",
+		config = function()
+			require("ayu").setup({
+				mirage = false,
+				terminal = false,
+
+				overrides = {
+					Normal = { bg = "None" },
+					NormalFloat = { bg = "none" },
+					ColorColumn = { bg = "None" },
+					SignColumn = { bg = "None" },
+					Folded = { bg = "None" },
+					FoldColumn = { bg = "None" },
+					CursorLine = { bg = "None" },
+					CursorColumn = { bg = "None" },
+					VertSplit = { bg = "None" },
+				},
+			})
+			vim.cmd("colorscheme ayu-dark")
+			transparency()
+		end,
+	},
+	{
+		"savq/melange-nvim",
+		-- config = function()
+		-- 	vim.cmd("colorscheme melange")
+		-- 	transparency()
+		-- end,
+	},
+	{
+		-- "Lokaltog/vim-monotone",
+	},
 }
