@@ -25,7 +25,20 @@ vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagn
 -- INFO: My keymaps
 -- Killing actual buffer
 vim.keymap.set("n", "<leader>bk", "<cmd>bd<CR>", { desc = "Kill current buffer" })
-vim.keymap.set("n", "<leader>ax", "<cmd>!chmod +x %<CR>", { silent = true, desc = "Executable" })
+if vim.fn.has("unix") == 1 then
+	vim.keymap.set("n", "<leader>ax", function()
+		local path = vim.api.nvim_buf_get_name(0)
+		if path == "" then
+			vim.notify("Save the buffer before making it executable", vim.log.levels.WARN)
+			return
+		end
+
+		local result = vim.system({ "chmod", "+x", "--", path }, { text = true }):wait()
+		if result.code ~= 0 then
+			vim.notify("chmod failed: " .. vim.trim(result.stderr or ""), vim.log.levels.ERROR)
+		end
+	end, { silent = true, desc = "Executable" })
+end
 
 -- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier
 -- for people to discover. Otherwise, you normally need to press <C-\><C-n>, which
