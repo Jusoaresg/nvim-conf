@@ -4,7 +4,7 @@ return {
 		{
 			"williamboman/mason.nvim",
 			opts = {
-
+				PATH = "append", -- Prefer tools supplied by Nix or the system environment.
 				registries = {
 					"github:mason-org/mason-registry",
 					"github:Crashdummyy/mason-registry",
@@ -73,7 +73,7 @@ return {
 
 			-- JSON - JQ
 			jsonls = {},
-			jq = {},
+			jqls = {},
 
 			-- Java
 			jdtls = {},
@@ -117,43 +117,28 @@ return {
 		local capabilities = require("blink.cmp").get_lsp_capabilities()
 		vim.lsp.config("*", { capabilities = capabilities })
 
-		-- INFO: If for some reason want the builtin capabilities way
-		-- local capabilities = vim.lsp.protocol.make_client_capabilities()
-
-		local ensure_installed = vim.tbl_keys(servers or {})
-		vim.list_extend(ensure_installed, {
-			"stylua", -- Used to format Lua code
+		local ensure_installed = {}
+		for name, settings in pairs(servers) do
+			vim.lsp.config(name, settings)
+			table.insert(ensure_installed, {
+				name,
+				condition = function()
+					local cmd = vim.lsp.config[name].cmd
+					return vim.fn.executable(name) == 0
+						and (type(cmd) ~= "table" or type(cmd[1]) ~= "string" or vim.fn.executable(cmd[1]) == 0)
+				end,
+			})
+		end
+		table.insert(ensure_installed, {
+			"stylua",
+			condition = function()
+				return vim.fn.executable("stylua") == 0
+			end,
 		})
 
-		-- Enable the following language servers
-		--  Feel free to add/remove any LSPs that you want here. They will automatically be installed.
-		--
-		--  Add any additional override configuration in the following tables. Available keys are:
-		--  - cmd (table): Override the default command used to start the server
-		--  - filetypes (table): Override the default list of associated filetypes for the server
-		--  - capabilities (table): Override fields in capabilities. Can be used to disable certain LSP features.
-		--  - settings (table): Override the default settings passed when initializing the server.
-		--        For example, to see the options for `lua_ls`, you could go to: https://luals.github.io/wiki/settings/
-
-		-- Ensure the servers and tools above are installed
-		--  To check the current status of installed tools and/or manually install
-		--  other tools, you can run
-		--    :Mason
-		--
-		--  You can press `g?` for help in this menu.
-		require("mason").setup({})
-
+		-- Mason is configured once through its dependency opts, including the Roslyn registry.
 		require("mason-lspconfig").setup({
-			handlers = {
-				function(server_name)
-					local server = servers[server_name] or {}
-					-- This handles overriding only values explicitly passed
-					-- by the server configuration above. Useful when disabling
-					-- certain features of an LSP (for example, turning off formatting for tsserver)
-					server.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server.capabilities or {})
-					require("lspconfig")[server_name].setup(server)
-				end,
-			},
+			automatic_enable = { exclude = { "rust_analyzer" } },
 		})
 
 		require("mason-tool-installer").setup({
@@ -212,9 +197,11 @@ return {
 			local state_path = vim.fn.stdpath("state")
 			local log_path = vim.fs.joinpath(state_path, "lsp.log")
 
-			vim.cmd(string.format("edit %s", log_path))
+			vim.api.nvim_cmd({ cmd = "edit", args = { log_path } }, {})
 		end, {
 			desc = "Show LSP log",
 		})
+		-- Enable PATH-provided servers too; rust-analyzer is owned by rustaceanvim.
+		vim.lsp.enable(vim.tbl_keys(servers))
 	end,
 }
