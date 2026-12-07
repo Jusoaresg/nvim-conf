@@ -1,7 +1,7 @@
 return {
 	"ibhagwan/fzf-lua",
 	config = function()
-		local files_cmd = "rg --files --hidden "
+		local files_cmd = "rg --files -L --hidden "
 			.. "--glob '!.git/*' "
 			.. "--glob '!.vs/*' "
 			.. "--glob '!**/obj/*' "
@@ -36,6 +36,7 @@ return {
 				rg_glob = true, -- enable glob parsing
 				glob_flag = "--iglob", -- case insensitive globs
 				glob_separator = "%s%-%-", -- query separator pattern (lua): ' --'
+				rg_opts = "--column --line-number --no-heading --color=always --smart-case --max-columns=4096 -L -e",
 			},
 		})
 		local fzf = require("fzf-lua")
