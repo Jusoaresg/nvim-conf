@@ -64,6 +64,9 @@ return {
 			jsonls = {},
 			jq = {},
 
+			-- Java
+			jdtls = {},
+
 			-- DOCKER
 			docker_compose_language_service = {},
 			dockerls = {},
