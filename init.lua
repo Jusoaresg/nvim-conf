@@ -2,7 +2,6 @@ require("configs")
 require("keymaps")
 
 require("custom.comments")
-require("custom.health")
 require("custom.make")
 
 -- Bootstrap lazy.nvim
